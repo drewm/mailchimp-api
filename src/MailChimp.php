@@ -274,7 +274,9 @@ class MailChimp
         $response            = $this->setResponseState($response, $responseContent, $ch);
         $formattedResponse   = $this->formatResponse($response);
 
-        curl_close($ch);
+        if (PHP_VERSION_ID < 80000) {
+            curl_close($ch);
+        }
 
         $isSuccess = $this->determineSuccess($response, $formattedResponse, $timeout);
 
